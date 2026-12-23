@@ -1,0 +1,99 @@
+{
+  "ts": 1798047516,
+  "market": "https://poly.market/zHIjBD6",
+  "tier": "free-delayed",
+  "mpp": "402-ready",
+  "polymarket": {
+    "title": "Cuba leader Miguel Diaz-Canel in US custody by...?",
+    "volume": 202021.7661,
+    "markets": [
+      {
+        "q": "Cuba leader Miguel Diaz-Canel in US custody by June 30?",
+        "prices": "[\"0\", \"1\"]"
+      },
+      {
+        "q": "Cuba leader Miguel Diaz-Canel in US custody by December 31?",
+        "prices": "[\"0.0335\", \"0.9665\"]"
+      },
+      {
+        "q": "Cuba leader Miguel Diaz-Canel in US custody by June 30, 2027?",
+        "prices": "[\"0.275\", \"0.725\"]"
+      },
+      {
+        "q": "Cuba leader Miguel Diaz-Canel in US custody by December 31, 2027?",
+        "prices": "[\"0.335\", \"0.665\"]"
+      },
+      {
+        "q": "Cuba leader Miguel Diaz-Canel in US custody by March 31, 2027?",
+        "prices": "[\"0.17\", \"0.83\"]"
+      }
+    ]
+  },
+  "airspace": {
+    "aircraft_public_adsb": 94,
+    "sample_callsigns": [
+      "N989BA",
+      "N225DC",
+      "AAL1469",
+      "AAL321",
+      "UAL2861",
+      "SWA912",
+      "N787GT",
+      "CMP372",
+      "CMP334",
+      "MXY2685"
+    ]
+  },
+  "weather": {
+    "havana_current": {
+      "temp_C": "29",
+      "windspeedKmph": "25",
+      "winddirDegree": "156",
+      "precipMM": "0.0",
+      "weatherDesc": [
+        {
+          "value": "Patchy rain nearby"
+        }
+      ]
+    }
+  },
+  "telecom": {
+    "bgp": {
+      "first_seen": {
+        "prefix": "200.0.24.0/22",
+        "origin": "27725",
+        "time": "2005-03-01T16:00:00"
+      },
+      "last_seen": {
+        "prefix": "152.206.212.0/22",
+        "origin": "27725",
+        "time": "2026-12-23T16:00:00"
+      },
+      "visibility": {
+        "v4": {
+          "ris_peers_seeing": 323,
+          "total_ris_peers": 323
+        },
+        "v6": {
+          "ris_peers_seeing": 312,
+          "total_ris_peers": 312
+        }
+      },
+      "announced_space": {
+        "v4": {
+          "prefixes": 68,
+          "ips": 190464
+        },
+        "v6": {
+          "prefixes": 5,
+          "48s": 65536
+        }
+      },
+      "observed_neighbours": 1,
+      "resource": "27725",
+      "query_time": "2026-12-23T08:00:00"
+    }
+  },
+  "pivot_score": null,
+  "sha256": "7b427f66cbbd34fa2dcb77edca444613874882f7e7a5b9d033aa640376bec880"
+}
