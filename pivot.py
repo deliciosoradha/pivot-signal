@@ -2,9 +2,18 @@
 """Pivot Signal free prototype: public OSINT only, MPP-ready 402 stub."""
 import hashlib, json, time, urllib.request, urllib.parse
 
-def get(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'PivotSignal/0.1'})
-    with urllib.request.urlopen(req,timeout=15) as r: return json.load(r)
+def get(url, tries=3):
+    # Retry with exponential backoff: a transient source failure must not
+    # silently degrade a paid live signal to UNMEASURED on the first blip.
+    last=None
+    for i in range(tries):
+        try:
+            req=urllib.request.Request(url,headers={'User-Agent':'PivotSignal/0.1.1'})
+            with urllib.request.urlopen(req,timeout=15) as r: return json.load(r)
+        except Exception as e:
+            last=e
+            if i<tries-1: time.sleep(0.5*(2**i))
+    raise last
 
 def polymarket():
     q=urllib.parse.quote('Cuba leader Miguel Diaz-Canel in US custody')
@@ -32,8 +41,12 @@ def telecom():
 def snap():
     out={'ts':int(time.time()),'market':'https://poly.market/zHIjBD6','tier':'free-delayed','mpp':'402-ready'}
     for k,f in [('polymarket',polymarket),('airspace',airspace),('weather',weather),('telecom',telecom)]:
-        try: out[k]=f()
-        except Exception as e: out[k]={'status':'UNMEASURED','error':type(e).__name__}
+        t0=time.time()
+        try:
+            out[k]=f(); out[k]['_status']='OK'; out[k]['_latency_ms']=round((time.time()-t0)*1000)
+        except Exception as e:
+            out[k]={'status':'UNMEASURED','error':type(e).__name__,
+                    '_latency_ms':round((time.time()-t0)*1000)}
     out['pivot_score']=None  # calibrated only with labeled history; never invent
     out['sha256']=hashlib.sha256(json.dumps(out,sort_keys=True).encode()).hexdigest()
     return out

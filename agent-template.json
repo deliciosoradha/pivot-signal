@@ -1,0 +1,12 @@
+{
+  "name": "PivotSignalAgent",
+  "version": "0.1.0",
+  "arc": {"chain_id": 5042, "network": "Arc Mainnet", "agent_id": "PENDING_REGISTRATION", "wallet": "PENDING_SIGNER"},
+  "service": {"repo": "https://github.com/deliciosoradha/pivot-signal", "free": "delayed snapshot", "paid_mpp": "https://pay.radhikachain.xyz/recursos/signals", "market": "https://poly.market/zHIjBD6"},
+  "sources_public_only": ["Polymarket", "ADS-B public", "weather public", "RIPEstat BGP", "TikTok/Meta Ad Library aggregates"],
+  "excluded": ["GPS by phone number", "third-party terminal scanning", "packet interception", "Tor traffic monitoring"],
+  "silicon_trace": {"doi": "10.5281/zenodo.25451530", "pdk": "predictive academic, not tapeout", "log_sha256": "PENDING_RUN"},
+  "jyotish_watermark": {"formula": "sha256(agent_id|ts|snapshot_sha256|tithi|nakshatra)", "purpose": "provenance seal, not person tracking"},
+  "coincidence_marker": {"score": null, "status": "UNMEASURED until calibrated on labeled history"},
+  "anchor": {"payload": "sha256(snapshot)", "tx": "PENDING"}
+}
